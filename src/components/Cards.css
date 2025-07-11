@@ -1,0 +1,125 @@
+.cards {
+  padding: 4rem; /* Add space inside the cards section */
+  background: #fff; /* White background */
+}
+
+h1 {
+  text-align: center; /* Center the heading */
+}
+
+.cards__container {
+  display: flex; /* Use flexbox for layout */
+  flex-flow: column; /* Stack children vertically */
+  align-items: center; /* Center children horizontally */
+  max-width: 1120px; /* Maximum width of container */
+  width: 90%; /* Responsive width */
+  margin: 0 auto; /* Center container horizontally */
+}
+
+.cards__wrapper {
+  position: relative; /* For absolutely positioned children */
+  margin: 50px 0 45px; /* Top, right/left, bottom margin */
+}
+
+.cards__items {
+  margin-bottom: 24px; /* Space below each group of cards */
+}
+
+.cards__item {
+  display: flex; /* Use flexbox for card item */
+  flex: 1; /* Allow card to grow */
+  margin: 0 1rem; /* Horizontal spacing between cards */
+  border-radius: 10px; /* Rounded corners */
+}
+
+.cards__item__link {
+  display: flex; /* Flexbox for card content */
+  flex-flow: column; /* Stack content vertically */
+  width: 100%; /* Full width */
+  box-shadow: 0 6px 20px rgba(56, 125, 255, 0.17); /* Card shadow */
+  -webkit-filter: drop-shadow(0 6px 20px rgba(56, 125, 255, 0.017)); /* Safari shadow */
+  filter: drop-shadow(0 6px 20px rgba(56, 125, 255, 0.017)); /* Shadow for other browsers */
+  border-radius: 10px; /* Rounded corners */
+  overflow: hidden; /* Hide overflow content */
+  text-decoration: none; /* Remove underline from links */
+}
+
+.cards__item__pic-wrap {
+  position: relative; /* For overlay elements */
+  width: 100%; /* Full width */
+  padding-top: 67%; /* Maintain aspect ratio */
+  overflow: hidden; /* Hide overflow */
+}
+
+.fade-img {
+  animation-name: fade-img; /* Use fade-img animation */
+  animation-duration: 2s; /* Animation lasts 2 seconds */
+}
+
+.cards__item__pic-wrap::after {
+  content: attr(data-category); /* Show data-category attribute as label */
+  position: absolute; /* Position label absolutely */
+  bottom: 0; /* Stick to bottom */
+  margin-left: 10px; /* Space from left */
+  padding: 6px 8px; /* Padding inside label */
+  max-width: calc((100%) - 60px); /* Prevent label from being too wide */
+  font-size: 12px; /* Small text */
+  font-weight: 700; /* Bold text */
+  color: #fff; /* White text */
+  background-color: #1f98f4; /* Blue background */
+  box-sizing: border-box; /* Include padding in width */
+  border-top-left-radius: 5px;
+  border-top-right-radius: 5px;
+
+}
+
+.cards__item__img {
+  position: absolute; /* Fill the picture wrapper */
+  top: 0; /* Top edge */
+  right: 0; /* Right edge */
+  bottom: 0; /* Bottom edge */
+  left: 0; /* Left edge */
+  display: block; /* Block element */
+  width: 100%; /* Full width */
+  max-width: 100%; /* Prevent overflow */
+  height: 100%; /* Full height */
+  max-height: 100%; /* Prevent overflow */
+  object-fit: cover; /* Crop image to fill area */
+  transition: all 0.2s linear; /* Smooth transition on hover */
+}
+
+.cards__item__img:hover {
+  transform: scale(1.1); /* Zoom in image on hover */
+}
+
+.cards__item__info {
+  padding: 20px 30px 30px; /* Padding around card info */
+}
+
+.cards__item__text {
+  color: #252e48; /* Dark blue text */
+  font-size: 18px; /* Medium font size */
+  line-height: 24px; /* Spacing between lines */
+}
+
+/* Responsive: wider screens */
+@media only screen and (min-width: 1200px) {
+  .content__blog__container {
+    width: 84%; /* Set width for blog container */
+  }
+}
+
+/* Responsive: desktop and up */
+@media only screen and (min-width: 1024px) {
+  .cards__items {
+    display: flex; /* Arrange cards in a row */
+  }
+}
+
+/* Responsive: tablets and below */
+@media only screen and (max-width: 1024px) {
+  .cards__item {
+    margin-bottom: 2rem; /* Add space below each card */
+
+  }
+}
